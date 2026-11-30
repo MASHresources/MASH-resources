@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Chapter 6 Functions | First Steps in R</title>
 <meta name="author" content="MASH">
-<meta name="description" content="6.1 Introduction This document is part of our “First Steps in R” resources. It is assumed that the reader knows how to define a vector in R. Defining vectors is dealt with in the previous document...">
+<meta name="description" content="A function is a piece of code designed to perform a particular task. Functions are one of the most important concepts in R. When we type a function into the console, we say we are calling the...">
 <meta name="generator" content="bookdown 0.48 with bs4_book()">
 <meta property="og:title" content="Chapter 6 Functions | First Steps in R">
 <meta property="og:type" content="book">
-<meta property="og:description" content="6.1 Introduction This document is part of our “First Steps in R” resources. It is assumed that the reader knows how to define a vector in R. Defining vectors is dealt with in the previous document...">
+<meta property="og:description" content="A function is a piece of code designed to perform a particular task. Functions are one of the most important concepts in R. When we type a function into the console, we say we are calling the...">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Chapter 6 Functions | First Steps in R">
-<meta name="twitter:description" content="6.1 Introduction This document is part of our “First Steps in R” resources. It is assumed that the reader knows how to define a vector in R. Defining vectors is dealt with in the previous document...">
+<meta name="twitter:description" content="A function is a piece of code designed to perform a particular task. Functions are one of the most important concepts in R. When we type a function into the console, we say we are calling the...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.10.0/transition.js"></script><script src="libs/bs3compat-0.10.0/tabs.js"></script><script src="libs/bs3compat-0.10.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
@@ -70,152 +70,127 @@
 <h1>
 <span class="header-section-number">6</span> Functions<a class="anchor" aria-label="anchor" href="#functions"><i class="fas fa-link"></i></a>
 </h1>
-<div id="introduction" class="section level2" number="6.1">
-<h2>
-<span class="header-section-number">6.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction"><i class="fas fa-link"></i></a>
-</h2>
-<p>This document is part of our “First Steps in <strong><em>R</em></strong>” resources. It is assumed that the reader knows how to define a vector in <strong><em>R</em></strong>. Defining vectors is dealt with in the previous document in this series which can also be found on the MASH website.</p>
-</div>
-<div id="doing-calculations-with-functions" class="section level2" number="6.2">
-<h2>
-<span class="header-section-number">6.2</span> Doing Calculations with Functions<a class="anchor" aria-label="anchor" href="#doing-calculations-with-functions"><i class="fas fa-link"></i></a>
-</h2>
-<p>When we type a function into the console, we say we are <strong>calling</strong> the function. For our first example we will call the function “mean”. This function calculates the mean of the numbers in a numerical vector. First, we will define a numerical vector, for example:</p>
-<center>
-<code style="color: blue;">numbers &lt;- c(5,23,4,6,3)</code>
-</center>
-<p>We can now call the function <code style="color: blue;">mean</code>:</p>
-<center>
-<code style="color: blue;">mean(numbers)</code>
-</center>
-<p>If we type these two lines of code into the console, <strong><em>R</em></strong> will calculate the mean of the numbers in the vector:</p>
-<figure><center>
-<img src="media/05_media/D_Introducing_Functions_in_R_fig1.png" width="500" title="Figure 1" alt="An image showing the console in RStudio, where 'numbers &lt;- c(5,23,4,6,3)' and 'mean(numbers)' are typed in. Underneath 'mean(numbers)', '[1] 8.2' is outputted."><figcaption style="text-align:center">
-Figure 1: The mean of <code style="color: blue;">numbers</code> is outputted in the console in <b><em>RStudio</em></b>..
-</figcaption>
-</center>
-</figure><p>Alternatively, we can define the vector within the brackets of the function. For example:</p>
-<center>
-<code style="color: blue;">mean(c(5,23,4,6,3))</code>
-</center>
-<p>would produce the same result as:</p>
-<center>
-<code style="color: blue;">numbers &lt;- c(5,23,4,6,3)</code><br><code style="color: blue;">mean(numbers)</code>
-</center>
+<p>A function is a piece of code designed to perform a particular task.</p>
+<p>Functions are one of the most important concepts in R. When we type a function into the console, we say we are <strong>calling</strong> the function.</p>
+<p>For example,</p>
+<div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">vector1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">4</span>,<span class="fl">6</span>,<span class="fl">8</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">vector1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 5</span></span></code></pre></div>
+<p>calculates the mean of the numbers in a numerical vector named <code>vector1</code>.</p>
+<p>Alternatively, we can define the vector within the brackets of the function. For example</p>
+<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">4</span>,<span class="fl">6</span>,<span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 5</span></span></code></pre></div>
 <p>A few more simple functions are summarised below:</p>
 <div class="inline-table"><table class="table table-sm">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
 <thead><tr class="header">
 <th align="center">Function</th>
 <th align="center">Definition</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="center"><code style="color: blue;"><a href="https://rdrr.io/r/stats/sd.html">sd()</a></code></td>
-<td align="center">Finds the standard deviation of the numbers in the input vector</td>
+<td align="center"><code><a href="https://rdrr.io/r/stats/sd.html">sd()</a></code></td>
+<td align="center">standard deviation of the numbers</td>
 </tr>
 <tr class="even">
-<td align="center"><code style="color: blue;"><a href="https://rdrr.io/r/stats/cor.html">var()</a></code></td>
-<td align="center">Finds the variance of the numbers in the input vector</td>
+<td align="center"><code><a href="https://rdrr.io/r/stats/cor.html">var()</a></code></td>
+<td align="center">variance of the numbers</td>
 </tr>
 <tr class="odd">
-<td align="center"><code style="color: blue;"><a href="https://rdrr.io/r/stats/median.html">median()</a></code></td>
-<td align="center">Finds the median of the numbers in the input vector</td>
+<td align="center"><code><a href="https://rdrr.io/r/stats/median.html">median()</a></code></td>
+<td align="center">median of the numbers</td>
 </tr>
 <tr class="even">
-<td align="center"><code style="color: blue;"><a href="https://rdrr.io/r/base/Extremes.html">max()</a></code></td>
-<td align="center">Finds the maximum of the numbers in the input vector</td>
+<td align="center"><code><a href="https://rdrr.io/r/base/Extremes.html">max()</a></code></td>
+<td align="center">maximum of the numbers</td>
 </tr>
 <tr class="odd">
-<td align="center"><code style="color: blue;"><a href="https://rdrr.io/r/base/Extremes.html">min()</a></code></td>
-<td align="center">Finds the minimum of the numbers in the input vector</td>
+<td align="center"><code><a href="https://rdrr.io/r/base/Extremes.html">min()</a></code></td>
+<td align="center">minimum of the numbers</td>
 </tr>
 <tr class="even">
-<td align="center"><code style="color: blue;"><a href="https://rdrr.io/r/base/summary.html">summary()</a></code></td>
-<td align="center">Finds the five number summary and the mean of the numbers in the input <br> vector</td>
+<td align="center"><code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code></td>
+<td align="center">five number summary and the mean of the numbers</td>
 </tr>
 </tbody>
 </table></div>
-<p>In <strong><em>R</em></strong>, a function always has brackets after its name. Usually, we type arguments (inputs) into the brackets. The above functions all require a vector as an argument. How many arguments a function requires and what the arguments are depend on the function. The important principle is that we type the name of the function, then open brackets, then the arguments, then close brackets. If there is more than one argument, we separate the arguments using commas.</p>
-</div>
-<div id="functions-with-other-uses" class="section level2" number="6.3">
+<p>In R, a function always has brackets after its name. Usually, we type <em>arguments</em> (inputs) into the brackets. The above functions all require a vector as an argument. How many arguments a function requires and what the arguments are depend on the function. The important principle is that we type the name of the function, then open brackets, then the arguments, then close brackets. If there is more than one argument, we separate the arguments using commas.</p>
+<div id="functions-with-other-uses" class="section level2" number="6.1">
 <h2>
-<span class="header-section-number">6.3</span> Functions with Other Uses<a class="anchor" aria-label="anchor" href="#functions-with-other-uses"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.1</span> Functions with Other Uses<a class="anchor" aria-label="anchor" href="#functions-with-other-uses"><i class="fas fa-link"></i></a>
 </h2>
-<p>All the functions described above carry out calculations. Functions can also be used to tell us about properties of an object. Perhaps the simplest example is the “length” function. This function tells us how many elements there are in a vector. For example,</p>
-<center>
-<code style="color: blue;">length(numbers)</code>
-</center>
-<p>would return the value <span class="math inline">\(5\)</span>.</p>
-<p>The “class” function can be used to tell us what kind of object we are dealing with. For example,</p>
-<center>
-<code style="color: blue;">class(numbers)</code>
-</center>
-<p>returns the word “numeric” because numbers is a numeric vector.</p>
+<p>All the functions described above carry out calculations. Functions can also be used to tell us about properties of an object. Perhaps the simplest example is the <code>length</code>. This function tells us how many elements there are in a vector. For example,</p>
+<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">numbers</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">3</span>,<span class="fl">4</span>,<span class="fl">5</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">numbers</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 5</span></span></code></pre></div>
+<p>The <code>class</code> function can be used to tell us what kind of object we are dealing with. For example,</p>
+<div class="sourceCode" id="cb58"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">numbers</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "numeric"</span></span></code></pre></div>
+<p>returns the word “numeric” because numbers is a numeric vector.Alternatively, it will return “character” for a character vector e.g. </p>
+<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Ali"</span>, <span class="st">"Bob"</span>, <span class="st">"Cat"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">names</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "character"</span></span></code></pre></div>
 </div>
-<div id="using-functions-to-manipulate-the-r-environment" class="section level2" number="6.4">
+<div id="using-functions-to-manipulate-the-r-environment" class="section level2" number="6.2">
 <h2>
-<span class="header-section-number">6.4</span> Using Functions to Manipulate the <strong><em>R</em></strong> Environment<a class="anchor" aria-label="anchor" href="#using-functions-to-manipulate-the-r-environment"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.2</span> Using Functions to Manipulate the R Environment<a class="anchor" aria-label="anchor" href="#using-functions-to-manipulate-the-r-environment"><i class="fas fa-link"></i></a>
 </h2>
-<p>We are used to manipulating a computer using menus, windows and a mouse. This is called a GUI (Graphic User Interface). Before the development of GUIs, computers were given instructions by the user typing into a console. In <strong><em>RStudio</em></strong>, we can use the mouse and menus or type instructions into the console. You may prefer a combination of both approaches.</p>
-<p>We will look at three examples of functions we can use to manipulate the <strong><em>R</em></strong> environment.</p>
-<p>First, “remove” or “rm” can be used to remove an object from the environment.</p>
-<center>
-<code style="color: blue;">remove(numbers)</code><br>
-or<br><code style="color: blue;">rm(numbers)</code>
-</center>
-<p>would remove the object <code style="color: blue;">numbers</code> from the <strong><em>R</em></strong> environment. <code style="color: blue;">remove</code> and <code style="color: blue;">rm</code> can be used interchangeably.</p>
-<p>We can see a list of all the objects we have defined so far using the function</p>
-<center>
-<code style="color: blue;"><a href="https://rdrr.io/r/base/ls.html">ls()</a></code>
-</center>
-<p><code style="color: blue;">ls</code> is an abbreviation of “list”. This is an example of a function which doesn’t require any arguments (i.e. we don’t type anything in the brackets).</p>
+<p>In RStudio, we can use type instructions into the console to alter our Environment rather than clicking buttons.</p>
+<p>For example, we can see a list of all the objects we have defined so far using the function</p>
+<div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/ls.html">ls</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "names"   "numbers" "vector1"</span></span></code></pre></div>
+<p><code><a href="https://rdrr.io/r/base/ls.html">ls()</a></code> is an abbreviation of “list”. This is an example of a function which doesn’t require any arguments (i.e. we don’t type anything in the brackets).</p>
+<p>To remove and object from the environment we can use <code><a href="https://rdrr.io/r/base/rm.html">remove()</a></code>, or rm()`.</p>
+<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Ali"</span>, <span class="st">"Bob"</span>, <span class="st">"Cat"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/rm.html">rm</a></span><span class="op">(</span><span class="va">names</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="https://rdrr.io/r/base/rm.html">remove()</a></code> and <code><a href="https://rdrr.io/r/base/rm.html">rm()</a></code> can be used interchangeably.</p>
 <p>The remove function can also be used to delete all objects in the environment like so:</p>
-<center>
-<code style="color: blue;">rm(list=ls())</code>
-</center>
-<p>It is a good idea to use this command before starting a new project so that it doesn’t get difficult to keep track of the objects which you have defined. Here the argument of the <code style="color: blue;">rm</code> function is <code style="color: blue;">list=ls()</code>. This tells <strong><em>R</em></strong> to remove a list of objects and that the list to be removed is the list given by the function <code style="color: blue;"><a href="https://rdrr.io/r/base/ls.html">ls()</a></code>. Clicking on the broom symbol in the top right window in <strong><em>RStudio</em></strong> has the same effect as typing <code style="color: blue;">rm(list=ls())</code> in the console.</p>
+<p>we can see a list of all the objects we have defined so far using the function</p>
+<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/rm.html">rm</a></span><span class="op">(</span>list<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/ls.html">ls</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>It is a good idea to use this command before starting a new project so that it doesn’t get difficult to keep track of the objects which you have defined. Here the argument of the <code><a href="https://rdrr.io/r/base/rm.html">rm()</a></code> function is <code>list=ls()</code>. This tells R to remove a list of objects and that the list to be removed is the list given by the function <code><a href="https://rdrr.io/r/base/ls.html">ls()</a></code>.</p>
+<p>Clicking on the broom symbol in the top right window in RStudio has the same effect as typing <code>rm(lists=ls())</code> in the console.</p>
 <figure><center>
 <img src="media/05_media/D_Introducing_Functions_in_R_fig2.png" width="700" title="Figure 2" alt="An image showing the top right window (the 'Environment') in RStudio. The broom symbol in the top ribbon of the window is circled."><figcaption style="text-align:center">
 Figure 2: The top right window (the “Environment”) and the broom symbol in <b><em>RStudio</em></b>.
 </figcaption>
 </center>
-</figure><p>Finally, we can use</p>
-<center>
-<code style="color: blue;"><a href="https://rdrr.io/r/base/quit.html">q()</a></code>
-</center>
-<p>to close <strong><em>RStudio</em></strong>. “q” stands for quit.</p>
+</figure><p>Finally, we can to quit RStudio we can use</p>
+<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/quit.html">q</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
-<div id="looking-up-functions" class="section level2" number="6.5">
+<div id="function-help-pages" class="section level2" number="6.3">
 <h2>
-<span class="header-section-number">6.5</span> Looking Up Functions<a class="anchor" aria-label="anchor" href="#looking-up-functions"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.3</span> Function help pages<a class="anchor" aria-label="anchor" href="#function-help-pages"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong><em>R</em></strong> is a programming language. We can think of all the available functions as the vocabulary of the language. We are unlikely ever to know the details of every function in <strong><em>R</em></strong> (just as we are unlikely ever to learn every word in the dictionary). A wide “vocabulary” will allow us to do more with our language but even a few words will get us somewhere. A reasonable goal is to memorise the details of some useful functions which we use regularly and then make sure that we know how to look up functions which we use less often or which we have forgotten.</p>
-<p>Typing <code style="color: blue;">?</code> followed by the name of a function will bring up the details of the function in the “Help” tab of the bottom right window in <strong><em>RStudio</em></strong>. If we type</p>
-<center>
-<code style="color: blue;"><a href="https://rdrr.io/r/base/mean.html">?mean</a></code>
-</center>
-<p>into the console, the “Help” tab shows the following:</p>
+<p>R is a programming language. We can think of all the available functions as the vocabulary of the language. We are unlikely ever to know the details of every function in R (just as we are unlikely ever to learn every word in the dictionary). A wide “vocabulary” will allow us to do more with our language but even a few words will get us somewhere. A reasonable goal is to memorise the details of some useful functions which we use regularly and then make sure that we know how to look up functions which we use less often or which we have forgotten.</p>
+<p>Typing <code>?</code> followed by the name of a function will bring up the details of the function in the Help tab of the bottom right window. For example,</p>
+<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="op">?</span><span class="va">mean</span></span></code></pre></div>
+<p>will bring up a help page for the function <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code> in the Help window.</p>
 <figure><center>
 <img src="media/05_media/D_Introducing_Functions_in_R_fig3.png" width="700" title="Figure 3" alt="An image showing the 'Help' tab of the bottom right window in RStudio. A description of the arithmetic mean is given, as well as its usage and arguments."><figcaption style="text-align:center">
 Figure 3: The “Help” tab of the bottom right window in <b><em>RStudio</em></b> when <code style="color: blue;"><a href="https://rdrr.io/r/base/mean.html">?mean</a></code> is typed into the console.
 </figcaption>
 </center>
-</figure><p>We see that we can input more than one argument into the <code style="color: blue;">mean</code> function. We can, for example, use the <code style="color: blue;">mean</code> function like so:</p>
-<center>
-<code style="color: blue;">mean(vector, rm.na=TRUE)</code>
-</center>
-<p>The argument <code style="color: blue;">rm.na=TRUE</code> must be separated from the first argument by a comma. <code style="color: blue;">rm.na</code> is short for “remove entries of NA from the vector before calculating the mean.” “NA” is short for “Not Available” and it is the standard label for a missing piece of data in <strong><em>R</em></strong>. <code style="color: blue;">rm.na</code> is set to <code style="color: blue;">FALSE</code> by default. In the example above we have set it to <code style="color: blue;">TRUE</code> (so values of NA will be removed).</p>
-<p>It often happens that when we use the “Help” tab to look up a function we have been using, we discover that we can use the function to do more than we thought. We may well find that we don’t understand all the information given in the “Help” tab. Usually, we can find the information we need and not worry about other details.</p>
-<p>If we suspect a function exists in <strong><em>R</em></strong> but we don’t know what it is, a Google search will often help. The MASH website has materials to help you get to grips with many functions for carrying out the most common statistical processes.</p>
-<p>If we can’t find a function which works the way we would like, we can define a new function using <strong><em>R</em></strong>. The MASH website contains other resources to help you learn how to do this.</p>
+</figure><p>We see that we can input more than one argument into <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code>. We can, for example, give a value to the arguement <code>na.rm</code> like so</p>
+<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">numbers</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">3</span>,<span class="fl">4</span>,<span class="fl">5</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">numbers</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 3</span></span></code></pre></div>
+<p>The argument <code>na.rm</code> must be separated from the first argument by a comma. <code>rm.na</code> is short for “remove NA”. “NA” is stands for “Not Available” and it is the standard label for a missing piece of data in R. <code>rm.na</code> is set to “FALSE” by default. In the example above we have set it to “TRUE”, so values of NA (if any) will be removed before the mean is calculated.</p>
+<p>Often, when we use <code>?</code> to look up a function we have been using, we discover that we can use the function to do more than we thought. We may well find that we don’t understand all the information given in the help page. Usually, we can find the information we need and not worry about other details.</p>
+<p>If we suspect a function exists in R but we don’t know what it is, a web browser search will often help.</p>
 </div>
-<div id="exercise-2" class="section level2" number="6.6">
+<div id="exercise-2" class="section level2" number="6.4">
 <h2>
-<span class="header-section-number">6.6</span> Exercise<a class="anchor" aria-label="anchor" href="#exercise-2"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.4</span> Exercise<a class="anchor" aria-label="anchor" href="#exercise-2"><i class="fas fa-link"></i></a>
 </h2>
 <ol style="list-style-type: decimal">
 <li>Define a numerical vector with at least ten of your favourite numbers.</li>
@@ -225,9 +200,9 @@ Figure 3: The “Help” tab of the bottom right window in <b><em>RStudio</em></
 <li>Use the “Help” tab to look up the details of the “median” function.</li>
 <li>Close <strong><em>RStudio</em></strong> without touching your mouse.</li>
 </ol>
-<div id="solutions-2" class="section level3" number="6.6.1">
+<div id="solutions-2" class="section level3" number="6.4.1">
 <h3>
-<span class="header-section-number">6.6.1</span> Solutions<a class="anchor" aria-label="anchor" href="#solutions-2"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.4.1</span> Solutions<a class="anchor" aria-label="anchor" href="#solutions-2"><i class="fas fa-link"></i></a>
 </h3>
 <details><summary>
 Solutions
@@ -251,6 +226,21 @@ Solutions
 </details>
 </div>
 </div>
+<div id="video-content-3" class="section level2" number="6.5">
+<h2>
+<span class="header-section-number">6.5</span> Video Content<a class="anchor" aria-label="anchor" href="#video-content-3"><i class="fas fa-link"></i></a>
+</h2>
+<div id="functions-1" class="section level3" number="6.5.1">
+<h3>
+<span class="header-section-number">6.5.1</span> Functions<a class="anchor" aria-label="anchor" href="#functions-1"><i class="fas fa-link"></i></a>
+</h3>
+<div class="video-container">
+<iframe src='https://cdnapisec.kaltura.com/p/2103181/embedPlaykitJs/uiconf_id/53345422?iframeembed=true&amp;entry_id=1_mwifam7m&amp;config[provider]={"widgetId":"1_b6v9atl6"}' allowfullscreen title="1. Vectors Part 1">
+</iframe>
+</div>
+
+</div>
+</div>
 </div>
   <div class="chapter-nav">
 <div class="prev"><a href="vectors.html"><span class="header-section-number">5</span> Vectors</a></div>
@@ -259,13 +249,14 @@ Solutions
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#functions"><span class="header-section-number">6</span> Functions</a></li>
-<li><a class="nav-link" href="#introduction"><span class="header-section-number">6.1</span> Introduction</a></li>
-<li><a class="nav-link" href="#doing-calculations-with-functions"><span class="header-section-number">6.2</span> Doing Calculations with Functions</a></li>
-<li><a class="nav-link" href="#functions-with-other-uses"><span class="header-section-number">6.3</span> Functions with Other Uses</a></li>
-<li><a class="nav-link" href="#using-functions-to-manipulate-the-r-environment"><span class="header-section-number">6.4</span> Using Functions to Manipulate the R Environment</a></li>
-<li><a class="nav-link" href="#looking-up-functions"><span class="header-section-number">6.5</span> Looking Up Functions</a></li>
+<li><a class="nav-link" href="#functions-with-other-uses"><span class="header-section-number">6.1</span> Functions with Other Uses</a></li>
+<li><a class="nav-link" href="#using-functions-to-manipulate-the-r-environment"><span class="header-section-number">6.2</span> Using Functions to Manipulate the R Environment</a></li>
+<li><a class="nav-link" href="#function-help-pages"><span class="header-section-number">6.3</span> Function help pages</a></li>
 <li>
-<a class="nav-link" href="#exercise-2"><span class="header-section-number">6.6</span> Exercise</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#solutions-2"><span class="header-section-number">6.6.1</span> Solutions</a></li></ul>
+<a class="nav-link" href="#exercise-2"><span class="header-section-number">6.4</span> Exercise</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#solutions-2"><span class="header-section-number">6.4.1</span> Solutions</a></li></ul>
+</li>
+<li>
+<a class="nav-link" href="#video-content-3"><span class="header-section-number">6.5</span> Video Content</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#functions-1"><span class="header-section-number">6.5.1</span> Functions</a></li></ul>
 </li>
 </ul>
 
@@ -284,7 +275,7 @@ Solutions
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>First Steps in R</strong>" was written by MASH. It was last built on 2026-11-26.</p>
+    <p>"<strong>First Steps in R</strong>" was written by MASH. It was last built on 2026-11-30.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

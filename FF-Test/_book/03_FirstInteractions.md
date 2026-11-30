@@ -245,7 +245,7 @@ Here:
 -   `3.14159` is the value being rounded;
 -   `digits = 2` tells R how many decimal places to use.
 
-### Objects
+### Objects{#objects}
 
 Objects are another fundamental idea in R.
 
