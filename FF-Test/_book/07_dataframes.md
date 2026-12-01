@@ -1,12 +1,6 @@
 # Dataframes
 
-## Introduction 
-
-This document is part of our "First Steps in ***R***" resources. It follows on from similar documents about vectors, matrices and functions in ***R***. It is assumed that the reader understands how to define vectors and matrices and call a function in ***R***. If you would like to recap these topics, the documents and videos are on the MASH website.
-
-## What is a Data Frame?
-
-A data frame is the name given in ***R*** to a very common way of setting out data. The sampling units are arranged in rows and the variables in columns like so:
+A data frame is the name given in R to a very common way of setting out data. The observations are usually arranged in rows and the variables in columns. For example, this dataframe which records the scores of Physics and Chemistry exams along with the hair colour of five (fictional) people. 
 
 |  | Physics score (%) | Chemistry score (%) | Hair Colour |
 | :--- | :---: | :---: | :---: |
@@ -16,76 +10,86 @@ A data frame is the name given in ***R*** to a very common way of setting out da
 | Daphne | 79 | 80 | Black |
 | Earl | 65 | 70 | Blonde |
 
-This data frame records the scores in Physics and Chemistry along with the hair colour for five (fictional) people.
 
-## Defining a Data Frame in ***R***
 
-Unlike a matrix, a data frame in ***R*** can contain character and numeric data in different columns. However, each column must have either character or numeric data only.
+## Defining a Data Frame in R
 
-A data frame is an object so creating one in ***R*** is similar to creating a vector or matrix. In this case we use the function <code style="color: blue;">data.frame</code>. The <code style="color: blue;">data.frame</code> function takes vectors as arguments. These vectors form the columns of the data frame and the names of the vectors become the names of the columns. Remember, the columns in the data frame represent the variables, thus each vector contains the data for a single variable.
+A dataframe is an object much like a vector or a matrix. To define a dataframe we use the function `data.frame()`. The arguments of the function are vectors which form the columns of the dataframe and the names of the vectors become the names of the columns. 
 
-The following code defines a vector for each variable in the table above, combines the three vectors into a data frame and asks ***R*** to show the data frame.
 
-<center>
-    <code style="color: blue;">phys &lt;- c(75,80,72,79,65)</code><br>
-    <code style="color: blue;">chem &lt;- c(69,74,80,80,70)</code><br>
-    <code style="color: blue;">hair &lt;- c("Brown", "Brown", "Blonde", "Black", "Blonde")</code><br>
-    <code style="color: blue;">eg_frame &lt;- data.frame(phys, chem, hair)</code><br>
-    <code style="color: blue;">eg_frame</code>
-</center>
+The following code defines a vector for each variable in the table above, combines the three vectors into a data frame named `df` and asks R to show the data frame.
 
-This is the result when we type this code into the console:
 
-<figure>
-    <center>
-        <img src="media/07_media/F_Creating_a_data_frame_in_R_fig1.png" width="200" title="Figure 1"
-             alt="An image showing the data frame outputted in the console in RStudio when the above code is typed in. It has five rows and three columns, and the column titles are 'phys', 'chem' and 'hair', and the rows are labelled from 1-5. In the 'phys' column are the numbers '75, '80', '72', '79' and '65'. In the 'chem' column are the numbers '69', '74', '80', '80' and '70'. In the 'hair' column are the colours 'Brown', 'Brown', 'Blonde', 'Black' and 'Blonde'.">
-        <figcaption style="text-align:center">
-            Figure 1: The vectors <code style="color: blue;">phys</code>, <code style="color: blue;">chem</code> and <code style="color: blue;">hair</code> are combined to make the data frame <code style="color: blue;">eg_frame</code>, outputted in the console in <b><em>RStudio</b></em>.
-        </figcaption>
-    </center>
-</figure>
+``` r
 
-## Setting the Row Names
+phys <- c(75,80,72,79,65)
+chem <-  c(69,74,80,80,70)
+hair <- c("Brown", "Brown", "Blonde", "Black", "Blonde")
+df <- data.frame(phys, chem, hair)
+df
+#>   phys chem   hair
+#> 1   75   69  Brown
+#> 2   80   74  Brown
+#> 3   72   80 Blonde
+#> 4   79   80  Black
+#> 5   65   70 Blonde
+```
 
-If we also want to record the names of the people in our survey, we could just add in another column with their names like so:
+::: {.info-box}
+ℹ️ Dataframes are **NOT ATOMIC**, this means they can contain multiple data types for example, character and numeric data.  However, each column must have either character or numeric data only. 
+:::
 
-<figure>
-    <center>
-        <img src="media/07_media/F_Creating_a_data_frame_in_R_fig2.png" width="700" title="Figure 2"
-             alt="An image showing the console in RStudio. In addition to the above code, 'people <- c('Alfred', 'Beatrice', 'Carl', 'Daphne', 'Earl')', between 'hair <- c('Brown', 'Brown', 'Blonde', 'Black', 'Blonde)' and 'eg_frame <- data.frame(phys, chem, hair, people)', is typed in. Underneath 'eg_frame', a data frame with five rows and four columns is outputted, and the column titles are 'phys', 'chem', 'hair' and 'people', and the rows are labelled from 1-5. In the 'phys' column are the numbers '75, '80', '72', '79' and '65'. In the 'chem' column are the numbers '69', '74', '80', '80' and '70'. In the 'hair' column are the colours 'Brown', 'Brown', 'Blonde', 'Black' and 'Blonde'. In the 'people' column are the names 'Alfred', 'Beatrice', 'Carl', 'Daphne' and 'Earl'.">
-        <figcaption style="text-align:center">
-            Figure 2: Another column, <code style="color: blue;">people</code>, is added to the data frame <code style="color: blue;">eg_frame</code>, outputted in the console in <b><em>RStudio</b></em>.
-        </figcaption>
-    </center>
-</figure>
+## Setting the row names
 
-But here, ***R*** sees the <code style="color: blue;">people</code> column as another variable we have recorded. If we want to tell ***R*** that this column is special because it contains the names of our sampling units we need to label it using <code style="color: blue;">row.names</code>.
+If we also want to record the names of the people in our survey, we could just add in another column with their names 
 
-We can do this in the definition of the data frame like so:
 
-<center>
-    <code style="color: blue;">eg_frame &lt;- data.frame(phys, chem, hair, row.names = people)</code>
-</center>
 
-or we can define the data frame as before and then use <code style="color: blue;">row.names</code> as a function like so:
+``` r
 
-<center>
-    <code style="color: blue;">eg_frame &lt;- data.frame(phys, chem, hair)</code><br>
-    <code style="color: blue;">row.names(eg_frame) &lt;- c("Alfred", "Beatrice", "Carl", "Daphne", "Earl")</code>
-</center>
+phys <- c(75,80,72,79,65)
+chem <-  c(69,74,80,80,70)
+hair <- c("Brown", "Brown", "Blonde", "Black", "Blonde")
+people <- c("Alfred", "Beatrice", "Carl", "Daphne", "Earl")
+df <- data.frame(phys, chem, hair, people)
+df
+#>   phys chem   hair   people
+#> 1   75   69  Brown   Alfred
+#> 2   80   74  Brown Beatrice
+#> 3   72   80 Blonde     Carl
+#> 4   79   80  Black   Daphne
+#> 5   65   70 Blonde     Earl
+```
 
-With row names added by either of these methods, the data frame looks like this:
 
-<figure>
-    <center>
-        <img src="media/07_media/F_Creating_a_data_frame_in_R_fig3.png" width="300" title="Figure 3"
-             alt="An image showing the data frame outputted in the console in RStudio when either of the code options above are typed in. It has five rows and three columns, and the column titles are 'phys', 'chem', and 'hair', and the rows are labelled 'Alfred', 'Beatrice', 'Carl', 'Daphne' and 'Earl'. In the 'phys' column are the numbers '75, '80', '72', '79' and '65'. In the 'chem' column are the numbers '69', '74', '80', '80' and '70'. In the 'hair' column are 'Brown', 'Brown', 'Blonde', 'Black' and 'Blonde'.">
-        <figcaption style="text-align:center">
-            Figure 3: Row names are added to the data frame <code style="color: blue;">eg_frame</code>, outputted in the console in <b><em>RStudio</b></em>.
-        </figcaption>
-    </center>
-</figure>
+However,  if instead of including `people` as another column we want the names to be the labels of our data rows we can do this using the argument `row.names` for example
+
+
+``` r
+df_1 <- data.frame(phys, chem, hair, row.names = people)
+df_1
+#>          phys chem   hair
+#> Alfred     75   69  Brown
+#> Beatrice   80   74  Brown
+#> Carl       72   80 Blonde
+#> Daphne     79   80  Black
+#> Earl       65   70 Blonde
+```
+
+Alternatively, we can use the `row.names()` function like so
+
+
+``` r
+df_2 <- data.frame(phys, chem, hair)
+row.names(df_2) <- c("Alfred", "Beatrice", "Carl", "Daphne", "Earl")
+df_2
+#>          phys chem   hair
+#> Alfred     75   69  Brown
+#> Beatrice   80   74  Brown
+#> Carl       72   80 Blonde
+#> Daphne     79   80  Black
+#> Earl       65   70 Blonde
+```
 
 ## Adding Extra Columns
 
@@ -119,9 +123,9 @@ In general, to add a new column, we need code along these lines:
 
 ## Exercise
 
-1\. Create a data frame in ***R*** to record what you had for breakfast and how long it took you to travel to work/lectures each day last week (you can make up this data if you neglected to keep records). Set the row names as the days of the week when defining the data frame.  
+1\. Create a data frame in R to record what you had for breakfast and how long it took you to travel to work/lectures each day last week (you can make up this data if you neglected to keep records). Set the row names as the days of the week when defining the data frame.  
 2\. Record how long it took you to get home each day in a numeric vector (again, fictional data is acceptable). Add this vector to your data frame as a new column.  
-3\. Create a data frame in ***R*** containing the numbers in this table  
+3\. Create a data frame in R containing the numbers in this table  
 
 | Team 1 Score | Team 2 Score |
 | :---: | :---: |

@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Chapter 8 Dataframes | First Steps in R</title>
 <meta name="author" content="MASH">
-<meta name="description" content="8.1 Introduction This document is part of our “First Steps in R” resources. It follows on from similar documents about vectors, matrices and functions in R. It is assumed that the reader...">
+<meta name="description" content="A data frame is the name given in R to a very common way of setting out data. The observations are usually arranged in rows and the variables in columns. For example, this dataframe which records...">
 <meta name="generator" content="bookdown 0.48 with bs4_book()">
 <meta property="og:title" content="Chapter 8 Dataframes | First Steps in R">
 <meta property="og:type" content="book">
-<meta property="og:description" content="8.1 Introduction This document is part of our “First Steps in R” resources. It follows on from similar documents about vectors, matrices and functions in R. It is assumed that the reader...">
+<meta property="og:description" content="A data frame is the name given in R to a very common way of setting out data. The observations are usually arranged in rows and the variables in columns. For example, this dataframe which records...">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Chapter 8 Dataframes | First Steps in R">
-<meta name="twitter:description" content="8.1 Introduction This document is part of our “First Steps in R” resources. It follows on from similar documents about vectors, matrices and functions in R. It is assumed that the reader...">
+<meta name="twitter:description" content="A data frame is the name given in R to a very common way of setting out data. The observations are usually arranged in rows and the variables in columns. For example, this dataframe which records...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.10.0/transition.js"></script><script src="libs/bs3compat-0.10.0/tabs.js"></script><script src="libs/bs3compat-0.10.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
@@ -47,9 +47,9 @@
 <li><a class="" href="everything-you-need-to-know-before-you-learn-r.html"><span class="header-section-number">2</span> Everything you need to know before you learn R</a></li>
 <li><a class="" href="downloadingR.html"><span class="header-section-number">3</span> Downloading R and RStudio</a></li>
 <li><a class="" href="first-interactions-with-r-and-rstudio.html"><span class="header-section-number">4</span> First interactions with R and RStudio</a></li>
-<li><a class="" href="vectors.html"><span class="header-section-number">5</span> Vectors</a></li>
+<li><a class="" href="objects-and-vectors.html"><span class="header-section-number">5</span> Objects and Vectors</a></li>
 <li><a class="" href="functions.html"><span class="header-section-number">6</span> Functions</a></li>
-<li><a class="" href="matricies.html"><span class="header-section-number">7</span> Matricies</a></li>
+<li><a class="" href="matrices.html"><span class="header-section-number">7</span> Matrices</a></li>
 <li><a class="active" href="dataframes.html"><span class="header-section-number">8</span> Dataframes</a></li>
 <li><a class="" href="other-objects.html"><span class="header-section-number">9</span> Other objects</a></li>
 <li><a class="" href="packages.html"><span class="header-section-number">10</span> Packages</a></li>
@@ -70,17 +70,7 @@
 <h1>
 <span class="header-section-number">8</span> Dataframes<a class="anchor" aria-label="anchor" href="#dataframes"><i class="fas fa-link"></i></a>
 </h1>
-<div id="introduction" class="section level2" number="8.1">
-<h2>
-<span class="header-section-number">8.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction"><i class="fas fa-link"></i></a>
-</h2>
-<p>This document is part of our “First Steps in <strong><em>R</em></strong>” resources. It follows on from similar documents about vectors, matrices and functions in <strong><em>R</em></strong>. It is assumed that the reader understands how to define vectors and matrices and call a function in <strong><em>R</em></strong>. If you would like to recap these topics, the documents and videos are on the MASH website.</p>
-</div>
-<div id="what-is-a-data-frame" class="section level2" number="8.2">
-<h2>
-<span class="header-section-number">8.2</span> What is a Data Frame?<a class="anchor" aria-label="anchor" href="#what-is-a-data-frame"><i class="fas fa-link"></i></a>
-</h2>
-<p>A data frame is the name given in <strong><em>R</em></strong> to a very common way of setting out data. The sampling units are arranged in rows and the variables in columns like so:</p>
+<p>A data frame is the name given in R to a very common way of setting out data. The observations are usually arranged in rows and the variables in columns. For example, this dataframe which records the scores of Physics and Chemistry exams along with the hair colour of five (fictional) people.</p>
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
 <th align="left"></th>
@@ -121,56 +111,73 @@
 </tr>
 </tbody>
 </table></div>
-<p>This data frame records the scores in Physics and Chemistry along with the hair colour for five (fictional) people.</p>
-</div>
-<div id="defining-a-data-frame-in-r" class="section level2" number="8.3">
+<div id="defining-a-data-frame-in-r" class="section level2" number="8.1">
 <h2>
-<span class="header-section-number">8.3</span> Defining a Data Frame in <strong><em>R</em></strong><a class="anchor" aria-label="anchor" href="#defining-a-data-frame-in-r"><i class="fas fa-link"></i></a>
+<span class="header-section-number">8.1</span> Defining a Data Frame in R<a class="anchor" aria-label="anchor" href="#defining-a-data-frame-in-r"><i class="fas fa-link"></i></a>
 </h2>
-<p>Unlike a matrix, a data frame in <strong><em>R</em></strong> can contain character and numeric data in different columns. However, each column must have either character or numeric data only.</p>
-<p>A data frame is an object so creating one in <strong><em>R</em></strong> is similar to creating a vector or matrix. In this case we use the function <code style="color: blue;">data.frame</code>. The <code style="color: blue;">data.frame</code> function takes vectors as arguments. These vectors form the columns of the data frame and the names of the vectors become the names of the columns. Remember, the columns in the data frame represent the variables, thus each vector contains the data for a single variable.</p>
-<p>The following code defines a vector for each variable in the table above, combines the three vectors into a data frame and asks <strong><em>R</em></strong> to show the data frame.</p>
-<center>
-<code style="color: blue;">phys &lt;- c(75,80,72,79,65)</code><br><code style="color: blue;">chem &lt;- c(69,74,80,80,70)</code><br><code style="color: blue;">hair &lt;- c(“Brown”, “Brown”, “Blonde”, “Black”, “Blonde”)</code><br><code style="color: blue;">eg_frame &lt;- data.frame(phys, chem, hair)</code><br><code style="color: blue;">eg_frame</code>
-</center>
-<p>This is the result when we type this code into the console:</p>
-<figure><center>
-<img src="media/07_media/F_Creating_a_data_frame_in_R_fig1.png" width="200" title="Figure 1" alt="An image showing the data frame outputted in the console in RStudio when the above code is typed in. It has five rows and three columns, and the column titles are 'phys', 'chem' and 'hair', and the rows are labelled from 1-5. In the 'phys' column are the numbers '75, '80', '72', '79' and '65'. In the 'chem' column are the numbers '69', '74', '80', '80' and '70'. In the 'hair' column are the colours 'Brown', 'Brown', 'Blonde', 'Black' and 'Blonde'."><figcaption style="text-align:center">
-Figure 1: The vectors <code style="color: blue;">phys</code>, <code style="color: blue;">chem</code> and <code style="color: blue;">hair</code> are combined to make the data frame <code style="color: blue;">eg_frame</code>, outputted in the console in <b><em>RStudio</em></b>.
-</figcaption>
-</center>
-</figure>
+<p>A dataframe is an object much like a vector or a matrix. To define a dataframe we use the function <code><a href="https://rdrr.io/r/base/data.frame.html">data.frame()</a></code>. The arguments of the function are vectors which form the columns of the dataframe and the names of the vectors become the names of the columns.</p>
+<p>The following code defines a vector for each variable in the table above, combines the three vectors into a data frame named <code>df</code> and asks R to show the data frame.</p>
+<div class="sourceCode" id="cb81"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="va">phys</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">75</span>,<span class="fl">80</span>,<span class="fl">72</span>,<span class="fl">79</span>,<span class="fl">65</span><span class="op">)</span></span>
+<span><span class="va">chem</span> <span class="op">&lt;-</span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">69</span>,<span class="fl">74</span>,<span class="fl">80</span>,<span class="fl">80</span>,<span class="fl">70</span><span class="op">)</span></span>
+<span><span class="va">hair</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Brown"</span>, <span class="st">"Brown"</span>, <span class="st">"Blonde"</span>, <span class="st">"Black"</span>, <span class="st">"Blonde"</span><span class="op">)</span></span>
+<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span><span class="va">phys</span>, <span class="va">chem</span>, <span class="va">hair</span><span class="op">)</span></span>
+<span><span class="va">df</span></span>
+<span><span class="co">#&gt;   phys chem   hair</span></span>
+<span><span class="co">#&gt; 1   75   69  Brown</span></span>
+<span><span class="co">#&gt; 2   80   74  Brown</span></span>
+<span><span class="co">#&gt; 3   72   80 Blonde</span></span>
+<span><span class="co">#&gt; 4   79   80  Black</span></span>
+<span><span class="co">#&gt; 5   65   70 Blonde</span></span></code></pre></div>
+<div class="info-box">
+<p>ℹ️ Dataframes are <strong>NOT ATOMIC</strong>, this means they can contain multiple data types for example, character and numeric data. However, each column must have either character or numeric data only.</p>
 </div>
-<div id="setting-the-row-names" class="section level2" number="8.4">
+</div>
+<div id="setting-the-row-names" class="section level2" number="8.2">
 <h2>
-<span class="header-section-number">8.4</span> Setting the Row Names<a class="anchor" aria-label="anchor" href="#setting-the-row-names"><i class="fas fa-link"></i></a>
+<span class="header-section-number">8.2</span> Setting the row names<a class="anchor" aria-label="anchor" href="#setting-the-row-names"><i class="fas fa-link"></i></a>
 </h2>
-<p>If we also want to record the names of the people in our survey, we could just add in another column with their names like so:</p>
-<figure><center>
-<img src="media/07_media/F_Creating_a_data_frame_in_R_fig2.png" width="700" title="Figure 2" alt="An image showing the console in RStudio. In addition to the above code, 'people &lt;- c('Alfred', 'Beatrice', 'Carl', 'Daphne', 'Earl')', between 'hair &lt;- c('Brown', 'Brown', 'Blonde', 'Black', 'Blonde)' and 'eg_frame &lt;- data.frame(phys, chem, hair, people)', is typed in. Underneath 'eg_frame', a data frame with five rows and four columns is outputted, and the column titles are 'phys', 'chem', 'hair' and 'people', and the rows are labelled from 1-5. In the 'phys' column are the numbers '75, '80', '72', '79' and '65'. In the 'chem' column are the numbers '69', '74', '80', '80' and '70'. In the 'hair' column are the colours 'Brown', 'Brown', 'Blonde', 'Black' and 'Blonde'. In the 'people' column are the names 'Alfred', 'Beatrice', 'Carl', 'Daphne' and 'Earl'."><figcaption style="text-align:center">
-Figure 2: Another column, <code style="color: blue;">people</code>, is added to the data frame <code style="color: blue;">eg_frame</code>, outputted in the console in <b><em>RStudio</em></b>.
-</figcaption>
-</center>
-</figure><p>But here, <strong><em>R</em></strong> sees the <code style="color: blue;">people</code> column as another variable we have recorded. If we want to tell <strong><em>R</em></strong> that this column is special because it contains the names of our sampling units we need to label it using <code style="color: blue;">row.names</code>.</p>
-<p>We can do this in the definition of the data frame like so:</p>
-<center>
-<code style="color: blue;">eg_frame &lt;- data.frame(phys, chem, hair, row.names = people)</code>
-</center>
-<p>or we can define the data frame as before and then use <code style="color: blue;">row.names</code> as a function like so:</p>
-<center>
-<code style="color: blue;">eg_frame &lt;- data.frame(phys, chem, hair)</code><br><code style="color: blue;">row.names(eg_frame) &lt;- c(“Alfred”, “Beatrice”, “Carl”, “Daphne”, “Earl”)</code>
-</center>
-<p>With row names added by either of these methods, the data frame looks like this:</p>
-<figure><center>
-<img src="media/07_media/F_Creating_a_data_frame_in_R_fig3.png" width="300" title="Figure 3" alt="An image showing the data frame outputted in the console in RStudio when either of the code options above are typed in. It has five rows and three columns, and the column titles are 'phys', 'chem', and 'hair', and the rows are labelled 'Alfred', 'Beatrice', 'Carl', 'Daphne' and 'Earl'. In the 'phys' column are the numbers '75, '80', '72', '79' and '65'. In the 'chem' column are the numbers '69', '74', '80', '80' and '70'. In the 'hair' column are 'Brown', 'Brown', 'Blonde', 'Black' and 'Blonde'."><figcaption style="text-align:center">
-Figure 3: Row names are added to the data frame <code style="color: blue;">eg_frame</code>, outputted in the console in <b><em>RStudio</em></b>.
-</figcaption>
-</center>
-</figure>
+<p>If we also want to record the names of the people in our survey, we could just add in another column with their names</p>
+<div class="sourceCode" id="cb82"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="va">phys</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">75</span>,<span class="fl">80</span>,<span class="fl">72</span>,<span class="fl">79</span>,<span class="fl">65</span><span class="op">)</span></span>
+<span><span class="va">chem</span> <span class="op">&lt;-</span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">69</span>,<span class="fl">74</span>,<span class="fl">80</span>,<span class="fl">80</span>,<span class="fl">70</span><span class="op">)</span></span>
+<span><span class="va">hair</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Brown"</span>, <span class="st">"Brown"</span>, <span class="st">"Blonde"</span>, <span class="st">"Black"</span>, <span class="st">"Blonde"</span><span class="op">)</span></span>
+<span><span class="va">people</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Alfred"</span>, <span class="st">"Beatrice"</span>, <span class="st">"Carl"</span>, <span class="st">"Daphne"</span>, <span class="st">"Earl"</span><span class="op">)</span></span>
+<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span><span class="va">phys</span>, <span class="va">chem</span>, <span class="va">hair</span>, <span class="va">people</span><span class="op">)</span></span>
+<span><span class="va">df</span></span>
+<span><span class="co">#&gt;   phys chem   hair   people</span></span>
+<span><span class="co">#&gt; 1   75   69  Brown   Alfred</span></span>
+<span><span class="co">#&gt; 2   80   74  Brown Beatrice</span></span>
+<span><span class="co">#&gt; 3   72   80 Blonde     Carl</span></span>
+<span><span class="co">#&gt; 4   79   80  Black   Daphne</span></span>
+<span><span class="co">#&gt; 5   65   70 Blonde     Earl</span></span></code></pre></div>
+<p>However, if instead of including <code>people</code> as another column we want the names to be the labels of our data rows we can do this using the argument <code>row.names</code> for example</p>
+<div class="sourceCode" id="cb83"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span><span class="va">phys</span>, <span class="va">chem</span>, <span class="va">hair</span>, row.names <span class="op">=</span> <span class="va">people</span><span class="op">)</span></span>
+<span><span class="va">df_1</span></span>
+<span><span class="co">#&gt;          phys chem   hair</span></span>
+<span><span class="co">#&gt; Alfred     75   69  Brown</span></span>
+<span><span class="co">#&gt; Beatrice   80   74  Brown</span></span>
+<span><span class="co">#&gt; Carl       72   80 Blonde</span></span>
+<span><span class="co">#&gt; Daphne     79   80  Black</span></span>
+<span><span class="co">#&gt; Earl       65   70 Blonde</span></span></code></pre></div>
+<p>Alternatively, we can use the <code><a href="https://rdrr.io/r/base/row.names.html">row.names()</a></code> function like so</p>
+<div class="sourceCode" id="cb84"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span><span class="va">phys</span>, <span class="va">chem</span>, <span class="va">hair</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/row.names.html">row.names</a></span><span class="op">(</span><span class="va">df_2</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Alfred"</span>, <span class="st">"Beatrice"</span>, <span class="st">"Carl"</span>, <span class="st">"Daphne"</span>, <span class="st">"Earl"</span><span class="op">)</span></span>
+<span><span class="va">df_2</span></span>
+<span><span class="co">#&gt;          phys chem   hair</span></span>
+<span><span class="co">#&gt; Alfred     75   69  Brown</span></span>
+<span><span class="co">#&gt; Beatrice   80   74  Brown</span></span>
+<span><span class="co">#&gt; Carl       72   80 Blonde</span></span>
+<span><span class="co">#&gt; Daphne     79   80  Black</span></span>
+<span><span class="co">#&gt; Earl       65   70 Blonde</span></span></code></pre></div>
 </div>
-<div id="adding-extra-columns" class="section level2" number="8.5">
+<div id="adding-extra-columns" class="section level2" number="8.3">
 <h2>
-<span class="header-section-number">8.5</span> Adding Extra Columns<a class="anchor" aria-label="anchor" href="#adding-extra-columns"><i class="fas fa-link"></i></a>
+<span class="header-section-number">8.3</span> Adding Extra Columns<a class="anchor" aria-label="anchor" href="#adding-extra-columns"><i class="fas fa-link"></i></a>
 </h2>
 <p>For the data frame above we can add a new column like so:</p>
 <center>
@@ -188,13 +195,13 @@ Figure 4: A new column, <code style="color: blue;">bio</code>, is added to the <
 <code style="color: blue;">Name of data frame $ name of new column &lt;- vector containing data for the new column</code>
 </center>
 </div>
-<div id="exercise-4" class="section level2" number="8.6">
+<div id="exercise-4" class="section level2" number="8.4">
 <h2>
-<span class="header-section-number">8.6</span> Exercise<a class="anchor" aria-label="anchor" href="#exercise-4"><i class="fas fa-link"></i></a>
+<span class="header-section-number">8.4</span> Exercise<a class="anchor" aria-label="anchor" href="#exercise-4"><i class="fas fa-link"></i></a>
 </h2>
-<p>1. Create a data frame in <strong><em>R</em></strong> to record what you had for breakfast and how long it took you to travel to work/lectures each day last week (you can make up this data if you neglected to keep records). Set the row names as the days of the week when defining the data frame.<br>
+<p>1. Create a data frame in R to record what you had for breakfast and how long it took you to travel to work/lectures each day last week (you can make up this data if you neglected to keep records). Set the row names as the days of the week when defining the data frame.<br>
 2. Record how long it took you to get home each day in a numeric vector (again, fictional data is acceptable). Add this vector to your data frame as a new column.<br>
-3. Create a data frame in <strong><em>R</em></strong> containing the numbers in this table</p>
+3. Create a data frame in R containing the numbers in this table</p>
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
 <th align="center">Team 1 Score</th>
@@ -224,9 +231,9 @@ Figure 4: A new column, <code style="color: blue;">bio</code>, is added to the <
 </tbody>
 </table></div>
 <p>4. Create a character vector containing the words <code style="color: blue;">game1</code>, <code style="color: blue;">game2</code>, <code style="color: blue;">game3</code>, <code style="color: blue;">game4</code> and <code style="color: blue;">game5</code>. Add this vector to your data frame as the row names.</p>
-<div id="solutions-4" class="section level3" number="8.6.1">
+<div id="solutions-4" class="section level3" number="8.4.1">
 <h3>
-<span class="header-section-number">8.6.1</span> Solutions<a class="anchor" aria-label="anchor" href="#solutions-4"><i class="fas fa-link"></i></a>
+<span class="header-section-number">8.4.1</span> Solutions<a class="anchor" aria-label="anchor" href="#solutions-4"><i class="fas fa-link"></i></a>
 </h3>
 <details><summary>
 Solutions
@@ -240,19 +247,17 @@ Solutions
 </div>
 </div>
   <div class="chapter-nav">
-<div class="prev"><a href="matricies.html"><span class="header-section-number">7</span> Matricies</a></div>
+<div class="prev"><a href="matrices.html"><span class="header-section-number">7</span> Matrices</a></div>
 <div class="next"><a href="other-objects.html"><span class="header-section-number">9</span> Other objects</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#dataframes"><span class="header-section-number">8</span> Dataframes</a></li>
-<li><a class="nav-link" href="#introduction"><span class="header-section-number">8.1</span> Introduction</a></li>
-<li><a class="nav-link" href="#what-is-a-data-frame"><span class="header-section-number">8.2</span> What is a Data Frame?</a></li>
-<li><a class="nav-link" href="#defining-a-data-frame-in-r"><span class="header-section-number">8.3</span> Defining a Data Frame in R</a></li>
-<li><a class="nav-link" href="#setting-the-row-names"><span class="header-section-number">8.4</span> Setting the Row Names</a></li>
-<li><a class="nav-link" href="#adding-extra-columns"><span class="header-section-number">8.5</span> Adding Extra Columns</a></li>
+<li><a class="nav-link" href="#defining-a-data-frame-in-r"><span class="header-section-number">8.1</span> Defining a Data Frame in R</a></li>
+<li><a class="nav-link" href="#setting-the-row-names"><span class="header-section-number">8.2</span> Setting the row names</a></li>
+<li><a class="nav-link" href="#adding-extra-columns"><span class="header-section-number">8.3</span> Adding Extra Columns</a></li>
 <li>
-<a class="nav-link" href="#exercise-4"><span class="header-section-number">8.6</span> Exercise</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#solutions-4"><span class="header-section-number">8.6.1</span> Solutions</a></li></ul>
+<a class="nav-link" href="#exercise-4"><span class="header-section-number">8.4</span> Exercise</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#solutions-4"><span class="header-section-number">8.4.1</span> Solutions</a></li></ul>
 </li>
 </ul>
 
@@ -271,7 +276,7 @@ Solutions
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>First Steps in R</strong>" was written by MASH. It was last built on 2026-11-30.</p>
+    <p>"<strong>First Steps in R</strong>" was written by MASH. It was last built on 2026-12-01.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

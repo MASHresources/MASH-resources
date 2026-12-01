@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 7 Matrices | First Steps in R</title>
+<meta name="author" content="MASH">
+<meta name="description" content="In mathematics, a matrix is a grid of numbers arranged in rows and columns like so: \[ \begin{bmatrix} 2 &amp; 1 &amp; 0 &amp; 5 \\ 4 &amp; 2 &amp; 3 &amp; 9 \\ 0 &amp; 8 &amp; 8 &amp; 1 \\ \end{bmatrix} \] We can think of these as...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="Chapter 7 Matrices | First Steps in R">
+<meta property="og:type" content="book">
+<meta property="og:description" content="In mathematics, a matrix is a grid of numbers arranged in rows and columns like so: \[ \begin{bmatrix} 2 &amp; 1 &amp; 0 &amp; 5 \\ 4 &amp; 2 &amp; 3 &amp; 9 \\ 0 &amp; 8 &amp; 8 &amp; 1 \\ \end{bmatrix} \] We can think of these as...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 7 Matrices | First Steps in R">
+<meta name="twitter:description" content="In mathematics, a matrix is a grid of numbers arranged in rows and columns like so: \[ \begin{bmatrix} 2 &amp; 1 &amp; 0 &amp; 5 \\ 4 &amp; 2 &amp; 3 &amp; 9 \\ 0 &amp; 8 &amp; 8 &amp; 1 \\ \end{bmatrix} \] We can think of these as...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.10.0/transition.js"></script><script src="libs/bs3compat-0.10.0/tabs.js"></script><script src="libs/bs3compat-0.10.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">First Steps in R</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> About</a></li>
+<li><a class="" href="everything-you-need-to-know-before-you-learn-r.html"><span class="header-section-number">2</span> Everything you need to know before you learn R</a></li>
+<li><a class="" href="downloadingR.html"><span class="header-section-number">3</span> Downloading R and RStudio</a></li>
+<li><a class="" href="first-interactions-with-r-and-rstudio.html"><span class="header-section-number">4</span> First interactions with R and RStudio</a></li>
+<li><a class="" href="objects-and-vectors.html"><span class="header-section-number">5</span> Objects and Vectors</a></li>
+<li><a class="" href="functions.html"><span class="header-section-number">6</span> Functions</a></li>
+<li><a class="active" href="matrices.html"><span class="header-section-number">7</span> Matrices</a></li>
+<li><a class="" href="dataframes.html"><span class="header-section-number">8</span> Dataframes</a></li>
+<li><a class="" href="other-objects.html"><span class="header-section-number">9</span> Other objects</a></li>
+<li><a class="" href="packages.html"><span class="header-section-number">10</span> Packages</a></li>
+<li><a class="" href="exploring-data.html"><span class="header-section-number">11</span> Exploring Data</a></li>
+<li><a class="" href="importing-data.html"><span class="header-section-number">12</span> Importing Data</a></li>
+<li><a class="" href="next-steps.html"><span class="header-section-number">13</span> Next Steps</a></li>
+<li><a class="" href="swirl.html"><span class="header-section-number">14</span> Swirl</a></li>
+<li><a class="" href="support.html"><span class="header-section-number">15</span> Support</a></li>
+<li><a class="" href="glossary-1.html"><span class="header-section-number">16</span> Glossary</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/MASHresources/MASH-resources/tree/main/FF-Test">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="matrices" class="section level1" number="7">
+<h1>
+<span class="header-section-number">7</span> Matrices<a class="anchor" aria-label="anchor" href="#matrices"><i class="fas fa-link"></i></a>
+</h1>
+<p>In mathematics, a matrix is a grid of numbers arranged in rows and columns like so:</p>
+<p><span class="math display">\[
+\begin{bmatrix}
+2 &amp; 1 &amp; 0 &amp; 5 \\
+4 &amp; 2 &amp; 3 &amp; 9 \\
+0 &amp; 8 &amp; 8 &amp; 1 \\
+\end{bmatrix}
+\]</span>
+We can think of these as being formed of multiple vectors.
+Although there are differences between matrices in R and in mathematics, this grid arrangement is the key feature that they have in common.</p>
+<div id="defining-a-numerical-matrix" class="section level2" number="7.1">
+<h2>
+<span class="header-section-number">7.1</span> Defining a numerical Matrix<a class="anchor" aria-label="anchor" href="#defining-a-numerical-matrix"><i class="fas fa-link"></i></a>
+</h2>
+<p>Matrices, like vectors, are are objects. To define a matrix in R we use the function <code><a href="https://rdrr.io/r/base/matrix.html">matrix()</a></code>. For example,</p>
+<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">new_matrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">20</span>, nrow<span class="op">=</span><span class="fl">4</span>, ncol<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
+<span><span class="va">new_matrix</span></span>
+<span><span class="co">#&gt;      [,1] [,2] [,3] [,4] [,5]</span></span>
+<span><span class="co">#&gt; [1,]    1    5    9   13   17</span></span>
+<span><span class="co">#&gt; [2,]    2    6   10   14   18</span></span>
+<span><span class="co">#&gt; [3,]    3    7   11   15   19</span></span>
+<span><span class="co">#&gt; [4,]    4    8   12   16   20</span></span></code></pre></div>
+<p>The first argument of the <code><a href="https://rdrr.io/r/base/matrix.html">matrix()</a></code> function tell R which numbers we want in the matrix. This argument must be a vector. In the above example we have used the vector <code>1:20</code>, the numbers 1 to 20.</p>
+<p>The vector can be defined inside the <code><a href="https://rdrr.io/r/base/matrix.html">matrix()</a></code> function like so</p>
+<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">new_matrix2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">3</span>,<span class="fl">4</span>,<span class="fl">5</span>,<span class="fl">6</span>,<span class="fl">7</span>,<span class="fl">8</span>,<span class="fl">9</span>,<span class="fl">10</span><span class="op">)</span>, nrow<span class="op">=</span><span class="fl">2</span>, ncol<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
+<span><span class="va">new_matrix2</span></span>
+<span><span class="co">#&gt;      [,1] [,2] [,3] [,4] [,5]</span></span>
+<span><span class="co">#&gt; [1,]    1    3    5    7    9</span></span>
+<span><span class="co">#&gt; [2,]    2    4    6    8   10</span></span></code></pre></div>
+<p>The next arguments, <code>nrow</code> and <code>ncol</code>, specify how many rows and columns we want the matrix to have. In the above example, we chose 2 rows and 5 columns.</p>
+<p>By default, R arranges the data from our vector by populating the entries down the first column, then the second column and so on. The matrix function has a fourth argument <code>byrow</code> which is set to FALSE by default. If we change this to <code>byrow=TRUE</code>, R starts by assigning data to the first row, then the second row and so on.</p>
+<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">new_matrix_byrow</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">20</span>, nrow<span class="op">=</span><span class="fl">4</span>, ncol<span class="op">=</span><span class="fl">5</span>, byrow<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">new_matrix_byrow</span></span>
+<span><span class="co">#&gt;      [,1] [,2] [,3] [,4] [,5]</span></span>
+<span><span class="co">#&gt; [1,]    1    2    3    4    5</span></span>
+<span><span class="co">#&gt; [2,]    6    7    8    9   10</span></span>
+<span><span class="co">#&gt; [3,]   11   12   13   14   15</span></span>
+<span><span class="co">#&gt; [4,]   16   17   18   19   20</span></span></code></pre></div>
+<div class="warning-box">
+<p>⚠️ The vector containing the data must <strong>always</strong> be the first argument. However, we can put the other arguments in any order as long as the labels e.g. <code>nrow</code>, <code>ncol</code> etc are used. Without labels, these arguments <strong>must</strong> be in the order shown above.</p>
+</div>
+<p>Each of these three lines of code all define exactly the same matrix</p>
+<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">new_matrix_1</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">20</span>, nrow<span class="op">=</span><span class="fl">4</span>, ncol<span class="op">=</span><span class="fl">5</span>, byrow<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">new_matrix_2</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">20</span>, ncol<span class="op">=</span><span class="fl">5</span>, byrow<span class="op">=</span><span class="cn">TRUE</span>, nrow<span class="op">=</span><span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">new_matrix_3</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">20</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="character-matrices" class="section level2" number="7.2">
+<h2>
+<span class="header-section-number">7.2</span> Character Matrices<a class="anchor" aria-label="anchor" href="#character-matrices"><i class="fas fa-link"></i></a>
+</h2>
+<p>We can define matrices of character strings in the same way. The resulting matrix is called a character matrix.</p>
+<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">char_vec</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>, <span class="st">"d"</span>, <span class="st">"e"</span>, <span class="st">"f"</span>, <span class="st">"g"</span>, <span class="st">"h"</span>, <span class="st">"i"</span><span class="op">)</span></span>
+<span><span class="va">char_matrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="va">char_vec</span>, nrow<span class="op">=</span><span class="fl">3</span>, ncol<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">char_matrix</span></span>
+<span><span class="co">#&gt;      [,1] [,2] [,3]</span></span>
+<span><span class="co">#&gt; [1,] "a"  "d"  "g" </span></span>
+<span><span class="co">#&gt; [2,] "b"  "e"  "h" </span></span>
+<span><span class="co">#&gt; [3,] "c"  "f"  "i"</span></span></code></pre></div>
+<p>If we define <code>char_matrix</code> and <code>new_matrix</code> as above, we can see in the Environment window (top right) that the first is stored as a character matrix and the second as a numeric matrix.</p>
+<figure><center>
+<img src="media/06_media/E_Matrices_in_R_fig4.png" width="600" title="Figure 4" alt="An image showing the top right window (the 'Environment') in RStudio. Under 'Data', 'char_matrix' and 'chr [1:3, 1:3] 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i'' are displayed inline, and underneath that 'new_matrix' and 'int[1:4, 1:5] 1 6 11 16 2 7 12 17 3 8...' are displayed inline. 'chr' and 'int' are cricled. Under 'Values', 'char_vec' and 'chr [1:9] 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i'' are displayed inline."><figcaption style="text-align:center">
+Figure 4: The top right window (the “Environment”) in <b><em>RStudio</em></b> where <code style="color: blue;">char_matrix</code> is shown to be a stored as a character matrix and <code style="color: blue;">new_matrix</code> is shown to be stored as a numeric matrix.
+</figcaption>
+</center>
+</figure><p><code>chr</code> stands for character and <code>int</code> stands for integer (whole numbers).</p>
+</div>
+<div id="combining-vectors-into-matrices" class="section level2" number="7.3">
+<h2>
+<span class="header-section-number">7.3</span> Combining vectors into matrices<a class="anchor" aria-label="anchor" href="#combining-vectors-into-matrices"><i class="fas fa-link"></i></a>
+</h2>
+<p>It may be more convenient to define a vector for each row or column of a matrix and then combine them into a matrix. This can be done using the functions <code><a href="https://rdrr.io/r/base/cbind.html">rbind()</a></code> and <code><a href="https://rdrr.io/r/base/cbind.html">cbind()</a></code>.</p>
+<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">vec1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">vec2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>,<span class="fl">5</span>,<span class="fl">6</span><span class="op">)</span></span>
+<span><span class="va">rows</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">vec1</span>, <span class="va">vec2</span><span class="op">)</span>   <span class="co"># rbind() combines the vectors row-wise </span></span>
+<span><span class="va">rows</span></span>
+<span><span class="co">#&gt;      [,1] [,2] [,3]</span></span>
+<span><span class="co">#&gt; vec1    1    2    3</span></span>
+<span><span class="co">#&gt; vec2    4    5    6</span></span></code></pre></div>
+<p>Similarly, we can combine vectors as columns</p>
+<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">vec1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">vec2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>,<span class="fl">5</span>,<span class="fl">6</span><span class="op">)</span></span>
+<span><span class="va">cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">vec1</span>, <span class="va">vec2</span><span class="op">)</span>   <span class="co"># cbind() combines the vectors column-wise </span></span>
+<span><span class="va">cols</span></span>
+<span><span class="co">#&gt;      vec1 vec2</span></span>
+<span><span class="co">#&gt; [1,]    1    4</span></span>
+<span><span class="co">#&gt; [2,]    2    5</span></span>
+<span><span class="co">#&gt; [3,]    3    6</span></span></code></pre></div>
+</div>
+<div id="combining-numeric-and-character-vectors" class="section level2" number="7.4">
+<h2>
+<span class="header-section-number">7.4</span> Combining Numeric and Character Vectors<a class="anchor" aria-label="anchor" href="#combining-numeric-and-character-vectors"><i class="fas fa-link"></i></a>
+</h2>
+<p>Numeric and character vectors can also be combined to make a matrix using <code><a href="https://rdrr.io/r/base/cbind.html">rbind()</a></code> and <code><a href="https://rdrr.io/r/base/cbind.html">cbind()</a></code>.</p>
+<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">letters</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"a"</span>,<span class="st">"b"</span>,<span class="st">"c"</span><span class="op">)</span></span>
+<span><span class="va">vec2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>,<span class="fl">5</span>,<span class="fl">6</span><span class="op">)</span></span>
+<span><span class="va">cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">letters</span>, <span class="va">vec2</span><span class="op">)</span>   <span class="co"># cbind() combines the vectors column-wise </span></span>
+<span><span class="va">cols</span></span>
+<span><span class="co">#&gt;      letters vec2</span></span>
+<span><span class="co">#&gt; [1,] "a"     "4" </span></span>
+<span><span class="co">#&gt; [2,] "b"     "5" </span></span>
+<span><span class="co">#&gt; [3,] "c"     "6"</span></span></code></pre></div>
+<p>But if we check how R has stored this matrix in the Environment, we will see that it is a character matrix.</p>
+<p>This means that R is now classifying the second column of the matrix (values 4, 5, 6) as characters and not numbers. This is also evident by the fact the the numbers are in inverted commas, <code>" "</code>.</p>
+<div class="warning-box">
+<p>⚠️ <strong>Matrices are atomic</strong> like vectors and can only take one data type! When we combine a character vector and a numeric vector, the numeric data is ‘coerced’ into characters. If we want a row (or column) of numerical data and another with data stored as characters, we need to use a special object called a Dataframe.</p>
+</div>
+</div>
+<div id="exercise-3" class="section level2" number="7.5">
+<h2>
+<span class="header-section-number">7.5</span> Exercise<a class="anchor" aria-label="anchor" href="#exercise-3"><i class="fas fa-link"></i></a>
+</h2>
+<p>Define:</p>
+<ol style="list-style-type: decimal">
+<li>A numerical matrix ordered by columns</li>
+<li>A numerical matrix ordered by rows</li>
+<li>A character matrix</li>
+<li>Three numerical vectors of length <span class="math inline">\(5\)</span> named <code>a</code>, <code>b</code> and <code>c</code> respectively.</li>
+<li>A matrix which has vectors <code>a</code>, <code>b</code> and <code>c</code> as its rows.</li>
+<li>A matrix which has vectors <code>a</code>, <code>b</code> and <code>c</code> as its columns.</li>
+</ol>
+<div id="solutions-3" class="section level3" number="7.5.1">
+<h3>
+<span class="header-section-number">7.5.1</span> Solutions<a class="anchor" aria-label="anchor" href="#solutions-3"><i class="fas fa-link"></i></a>
+</h3>
+<details><summary>
+Solutions
+</summary><ol style="list-style-type: decimal">
+<li>First let’s create a numerical vector of random integers using the <code><a href="https://rdrr.io/r/base/sample.html">sample()</a></code> command.</li>
+</ol>
+<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">num_vect1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">9</span>, <span class="fl">12</span>, replace<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">num_vect1</span> </span>
+<span><span class="co">#&gt;  [1] 3 2 5 3 7 6 8 1 2 2 9 6</span></span></code></pre></div>
+<p>This creates a vector of random integers between <span class="math inline">\(0\)</span> and <span class="math inline">\(9\)</span> of length <span class="math inline">\(12\)</span></p>
+<p>To create a matrix ordered by columns (remember the default is by columns) use</p>
+<div class="sourceCode" id="cb75"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">num_mat_col</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="va">num_vect1</span>, nrow<span class="op">=</span><span class="fl">3</span>, ncol<span class="op">=</span><span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">num_mat_col</span> </span>
+<span><span class="co">#&gt;      [,1] [,2] [,3] [,4]</span></span>
+<span><span class="co">#&gt; [1,]    3    3    8    2</span></span>
+<span><span class="co">#&gt; [2,]    2    7    1    9</span></span>
+<span><span class="co">#&gt; [3,]    5    6    2    6</span></span></code></pre></div>
+<ol start="2" style="list-style-type: decimal">
+<li>To create a matrix ordered by rows:</li>
+</ol>
+<div class="sourceCode" id="cb76"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">num_mat_row</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="va">num_vect1</span>, nrow<span class="op">=</span><span class="fl">3</span>, ncol<span class="op">=</span><span class="fl">4</span>, byrow<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">num_mat_row</span> </span>
+<span><span class="co">#&gt;      [,1] [,2] [,3] [,4]</span></span>
+<span><span class="co">#&gt; [1,]    3    2    5    3</span></span>
+<span><span class="co">#&gt; [2,]    7    6    8    1</span></span>
+<span><span class="co">#&gt; [3,]    2    2    9    6</span></span></code></pre></div>
+<ol start="3" style="list-style-type: decimal">
+<li>To create a character matrix we first define some character vectors then combine them</li>
+</ol>
+<div class="sourceCode" id="cb77"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fruit_vector</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"apple"</span>, <span class="st">"banana"</span>, <span class="st">"cherry"</span><span class="op">)</span></span>
+<span><span class="va">veg_vector</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"artichoke"</span>, <span class="st">"broccoli"</span>, <span class="st">"carrot"</span><span class="op">)</span></span>
+<span><span class="va">chr_mat_col</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">fruit_vector</span>, <span class="va">veg_vector</span>, nrow<span class="op">=</span><span class="fl">3</span>, ncol<span class="op">=</span><span class="fl">2</span><span class="op">)</span> </span></code></pre></div>
+<ol start="4" style="list-style-type: decimal">
+<li>Now to create three vectors:</li>
+</ol>
+<div class="sourceCode" id="cb78"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">9</span>,<span class="fl">5</span>,replace<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">3</span>,<span class="fl">4</span>,<span class="fl">5</span><span class="op">)</span></span>
+<span><span class="va">c</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span></span></code></pre></div>
+<ol start="5" style="list-style-type: decimal">
+<li>
+</ol>
+<div class="sourceCode" id="cb79"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">row_matrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">a</span>,<span class="va">b</span>,<span class="va">c</span><span class="op">)</span> </span>
+<span><span class="va">row_matrix</span></span>
+<span><span class="co">#&gt;   [,1] [,2] [,3] [,4] [,5]</span></span>
+<span><span class="co">#&gt; a    2    2    4    3    9</span></span>
+<span><span class="co">#&gt; b    1    2    3    4    5</span></span>
+<span><span class="co">#&gt; c    1    2    3    4    5</span></span></code></pre></div>
+<ol start="6" style="list-style-type: decimal">
+<li>
+</ol>
+<div class="sourceCode" id="cb80"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">col_matrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">a</span>,<span class="va">b</span>,<span class="va">c</span><span class="op">)</span> </span>
+<span><span class="va">col_matrix</span></span>
+<span><span class="co">#&gt;      a b c</span></span>
+<span><span class="co">#&gt; [1,] 2 1 1</span></span>
+<span><span class="co">#&gt; [2,] 2 2 2</span></span>
+<span><span class="co">#&gt; [3,] 4 3 3</span></span>
+<span><span class="co">#&gt; [4,] 3 4 4</span></span>
+<span><span class="co">#&gt; [5,] 9 5 5</span></span></code></pre></div>
+<p>&lt;&gt;</p>
+</details>
+</div>
+</div>
+<div id="video-content-4" class="section level2" number="7.6">
+<h2>
+<span class="header-section-number">7.6</span> Video Content<a class="anchor" aria-label="anchor" href="#video-content-4"><i class="fas fa-link"></i></a>
+</h2>
+<div id="matrices-part-1" class="section level3" number="7.6.1">
+<h3>
+<span class="header-section-number">7.6.1</span> Matrices Part 1<a class="anchor" aria-label="anchor" href="#matrices-part-1"><i class="fas fa-link"></i></a>
+</h3>
+<div class="video-container">
+<iframe src='https://cdnapisec.kaltura.com/p/2103181/embedPlaykitJs/uiconf_id/53345422?iframeembed=true&amp;entry_id=0_1i32vlg5&amp;config[provider]={"widgetId":"1_f6td7xp5"}' allowfullscreen title="1. Matrices Part 1">
+</iframe>
+</div>
+</div>
+<div id="matrices-part-2" class="section level3" number="7.6.2">
+<h3>
+<span class="header-section-number">7.6.2</span> Matrices Part 2<a class="anchor" aria-label="anchor" href="#matrices-part-2"><i class="fas fa-link"></i></a>
+</h3>
+<div class="video-container">
+<iframe src='https://cdnapisec.kaltura.com/p/2103181/embedPlaykitJs/uiconf_id/53345422?iframeembed=true&amp;entry_id=0_75tbda05&amp;config[provider]={"widgetId":"1_y9z7q1gg"}' allowfullscreen title="1. Matrices Part 2">
+</iframe>
+</div>
+
+</div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="functions.html"><span class="header-section-number">6</span> Functions</a></div>
+<div class="next"><a href="dataframes.html"><span class="header-section-number">8</span> Dataframes</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#matrices"><span class="header-section-number">7</span> Matrices</a></li>
+<li><a class="nav-link" href="#defining-a-numerical-matrix"><span class="header-section-number">7.1</span> Defining a numerical Matrix</a></li>
+<li><a class="nav-link" href="#character-matrices"><span class="header-section-number">7.2</span> Character Matrices</a></li>
+<li><a class="nav-link" href="#combining-vectors-into-matrices"><span class="header-section-number">7.3</span> Combining vectors into matrices</a></li>
+<li><a class="nav-link" href="#combining-numeric-and-character-vectors"><span class="header-section-number">7.4</span> Combining Numeric and Character Vectors</a></li>
+<li>
+<a class="nav-link" href="#exercise-3"><span class="header-section-number">7.5</span> Exercise</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#solutions-3"><span class="header-section-number">7.5.1</span> Solutions</a></li></ul>
+</li>
+<li>
+<a class="nav-link" href="#video-content-4"><span class="header-section-number">7.6</span> Video Content</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#matrices-part-1"><span class="header-section-number">7.6.1</span> Matrices Part 1</a></li>
+<li><a class="nav-link" href="#matrices-part-2"><span class="header-section-number">7.6.2</span> Matrices Part 2</a></li>
+</ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/MASHresources/MASH-resources/tree/main/FF-Test/blob/master/06_Matrices.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MASHresources/MASH-resources/tree/main/FF-Test/edit/master/06_Matrices.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>First Steps in R</strong>" was written by MASH. It was last built on 2026-12-01.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

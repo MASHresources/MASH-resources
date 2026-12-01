@@ -1,4 +1,4 @@
-# Vectors 
+# Objects and Vectors 
 
 ::: {.info-box}
 ℹ️ Everything that exists in R is an object. Everything that happens in R is a function call.
@@ -33,6 +33,20 @@ new_vector <-
 we tell R that we want to define a new object called `new_vector`. What we type next will be the definition of the object. 
 
 ## Defining a numerical vector
+In mathematics, a vector can be thought of as a single line of numbers in order, usually written in a column like so:
+
+$$
+\begin{bmatrix}
+2 \\
+1 \\
+0 \\
+7 \\
+4 \\
+\end{bmatrix}
+$$
+
+This is called a column vector, but it may also be written as a row which we call a row vector. 
+
 There are a number of ways to define a numerical vector in R. We will discuss some of the most common approaches as follows. 
 
 1. Using `c()` for "combine".

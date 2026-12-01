@@ -1,20 +1,6 @@
-# Matricies
+# Matrices
 
-## What is a Matrix?
-
-In mathematics, a vector can be thought of as a single line of numbers in order, usually written in a column like so:
-
-$$
-\begin{bmatrix}
-2 \\
-1 \\
-0 \\
-7 \\
-4 \\
-\end{bmatrix}
-$$
-
-A matrix is a grid of numbers arranged in rows and columns like so:
+In mathematics, a matrix is a grid of numbers arranged in rows and columns like so:
 
 $$
 \begin{bmatrix}
@@ -23,13 +9,12 @@ $$
 0 & 8 & 8 & 1 \\
 \end{bmatrix}
 $$
-
+We can think of these as being formed of multiple vectors.
 Although there are differences between matrices in R and in mathematics, this grid arrangement is the key feature that they have in common.
 
 ## Defining a numerical Matrix
 
-To define a matrix in R we using the function `matrix()`. Matrices, like vectors, are are objects. 
-For example, we may define a matrix in R using 
+Matrices, like vectors, are are objects. To define a matrix in R we use the function `matrix()`. For example, 
 
 
 ``` r
@@ -42,26 +27,22 @@ new_matrix
 #> [4,]    4    8   12   16   20
 ```
 
-InR, a matrix is an "object." To define any new object we begin by giving it a name. Then we use the assignment operator <code style="color: blue;">&lt;-</code> to tellR that the definition of the object is about to follow. We will call our matrix "new_matrix":
-
-The first argument of the `matrix()` function tell R which numbers we want in the matrix. This arguement must be a vector. In the above example we have used the vector `1:20`, the numbers 1 to 20. 
+The first argument of the `matrix()` function tell R which numbers we want in the matrix. This argument must be a vector. In the above example we have used the vector `1:20`, the numbers 1 to 20. 
 
 The vector can be defined inside the `matrix()` function like so
 
 ``` r
-new_matrix2 <- matrix(c(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20), nrow=4, ncol=5)
+new_matrix2 <- matrix(c(1,2,3,4,5,6,7,8,9,10), nrow=2, ncol=5)
 new_matrix2
 #>      [,1] [,2] [,3] [,4] [,5]
-#> [1,]    1    5    9   13   17
-#> [2,]    2    6   10   14   18
-#> [3,]    3    7   11   15   19
-#> [4,]    4    8   12   16   20
+#> [1,]    1    3    5    7    9
+#> [2,]    2    4    6    8   10
 ```
 
-The next arguments specify how many rows and columns we want the matrix to have. In the above example, we chose 4 rows and 5 columns.
+The next arguments, `nrow` and `ncol`, specify how many rows and columns we want the matrix to have. In the above example, we chose 2 rows and 5 columns.
 
 
-By default, R arranges the data from our vector by going down the first column, then the second column and so on. The matrix function has a fourth argument `byrow` which is set to FALSE by default. If we change `byrow =TRUE`, R starts by assigning data to the first row, then the second row and so on
+By default, R arranges the data from our vector by populating the entries down the first column, then the second column and so on. The matrix function has a fourth argument `byrow` which is set to FALSE by default. If we change this to `byrow=TRUE`, R starts by assigning data to the first row, then the second row and so on.
 
 
 ``` r
@@ -161,15 +142,13 @@ cols
 #> [3,] "c"     "6"
 ```
 
-But if we check how R has stored this matrix in the Environment, we will see that it is a character matrix:
+But if we check how R has stored this matrix in the Environment, we will see that it is a character matrix.  
 
-
-
-This means that R is now classifying the second column of the matrix (values 4, 5, 6) as characters and not numbers. 
+This means that R is now classifying the second column of the matrix (values 4, 5, 6) as characters and not numbers. This is also evident by the fact the the numbers are in inverted commas, `" "`.
 
 
 :::{.warning-box}
-⚠️ *Matrices are atomic* like vectors and can only take one data type! When we combine a character vector and a numeric vector, the numeric data is 'coerced' into characters. If we want a row (or column) of numerical data and another with data stored as characters, we need to use a data frame. 
+⚠️ **Matrices are atomic** like vectors and can only take one data type! When we combine a character vector and a numeric vector, the numeric data is 'coerced' into characters. If we want a row (or column) of numerical data and another with data stored as characters, we need to use a special object called a Dataframe. 
 :::
 
 ## Exercise
@@ -195,7 +174,7 @@ Define:
 ``` r
 num_vect1 <- sample(0:9, 12, replace=TRUE)
 num_vect1 
-#>  [1] 6 8 0 8 5 1 7 9 4 5 5 0
+#>  [1] 3 2 5 3 7 6 8 1 2 2 9 6
 ```
 
 This creates a vector of random integers between $0$ and $9$ of length $12$
@@ -208,9 +187,9 @@ To create a matrix ordered by columns (remember the default is by columns) use
 num_mat_col <- matrix(num_vect1, nrow=3, ncol=4)
 num_mat_col 
 #>      [,1] [,2] [,3] [,4]
-#> [1,]    6    8    7    5
-#> [2,]    8    5    9    5
-#> [3,]    0    1    4    0
+#> [1,]    3    3    8    2
+#> [2,]    2    7    1    9
+#> [3,]    5    6    2    6
 ```
 
 2. To create a matrix ordered by rows:  
@@ -219,9 +198,9 @@ num_mat_col
 num_mat_row <- matrix(num_vect1, nrow=3, ncol=4, byrow=TRUE)
 num_mat_row 
 #>      [,1] [,2] [,3] [,4]
-#> [1,]    6    8    0    8
-#> [2,]    5    1    7    9
-#> [3,]    4    5    5    0
+#> [1,]    3    2    5    3
+#> [2,]    7    6    8    1
+#> [3,]    2    2    9    6
 ```
 
 3. To create a character matrix we first define some character vectors then combine them
@@ -247,7 +226,7 @@ c <- 1:5
 row_matrix <- rbind(a,b,c) 
 row_matrix
 #>   [,1] [,2] [,3] [,4] [,5]
-#> a    0    0    7    9    8
+#> a    2    2    4    3    9
 #> b    1    2    3    4    5
 #> c    1    2    3    4    5
 ```
@@ -258,11 +237,37 @@ row_matrix
 col_matrix <- cbind(a,b,c) 
 col_matrix
 #>      a b c
-#> [1,] 0 1 1
-#> [2,] 0 2 2
-#> [3,] 7 3 3
-#> [4,] 9 4 4
-#> [5,] 8 5 5
+#> [1,] 2 1 1
+#> [2,] 2 2 2
+#> [3,] 4 3 3
+#> [4,] 3 4 4
+#> [5,] 9 5 5
 ```
     
 <\details>
+
+
+
+## Video Content
+
+### Matrices Part 1
+<div class="video-container">
+
+<iframe
+  src='https://cdnapisec.kaltura.com/p/2103181/embedPlaykitJs/uiconf_id/53345422?iframeembed=true&entry_id=0_1i32vlg5&config[provider]={"widgetId":"1_f6td7xp5"}'  
+  allowfullscreen
+  title="1. Matrices Part 1">
+</iframe>
+
+</div>
+
+### Matrices Part 2
+<div class="video-container">
+
+<iframe
+  src='https://cdnapisec.kaltura.com/p/2103181/embedPlaykitJs/uiconf_id/53345422?iframeembed=true&entry_id=0_75tbda05&config[provider]={"widgetId":"1_y9z7q1gg"}'  
+  allowfullscreen
+  title="1. Matrices Part 2">
+</iframe>
+
+</div>

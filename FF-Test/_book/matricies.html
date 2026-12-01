@@ -200,7 +200,7 @@ Figure 4: The top right window (the “Environment”) in <b><em>RStudio</em></b
 <p>But if we check how R has stored this matrix in the Environment, we will see that it is a character matrix:</p>
 <p>This means that R is now classifying the second column of the matrix (values 4, 5, 6) as characters and not numbers.</p>
 <div class="warning-box">
-<p>⚠️ <em>Matrices are atomic</em> like vectors and can only take one data type! When we combine a character vector and a numeric vector, the numeric data is ‘coerced’ into characters. If we want a row (or column) of numerical data and another with data stored as characters, we need to use a data frame.</p>
+<p>⚠️ <strong>Matrices are atomic</strong> like vectors and can only take one data type! When we combine a character vector and a numeric vector, the numeric data is ‘coerced’ into characters. If we want a row (or column) of numerical data and another with data stored as characters, we need to use a data frame.</p>
 </div>
 </div>
 <div id="exercise-3" class="section level2" number="7.6">
@@ -228,16 +228,16 @@ Solutions
 <div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">num_vect1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">9</span>, <span class="fl">12</span>, replace<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">num_vect1</span> </span>
-<span><span class="co">#&gt;  [1] 6 8 0 8 5 1 7 9 4 5 5 0</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1] 1 8 2 4 2 9 5 2 1 9 4 8</span></span></code></pre></div>
 <p>This creates a vector of random integers between <span class="math inline">\(0\)</span> and <span class="math inline">\(9\)</span> of length <span class="math inline">\(12\)</span></p>
 <p>To create a matrix ordered by columns (remember the default is by columns) use</p>
 <div class="sourceCode" id="cb75"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">num_mat_col</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="va">num_vect1</span>, nrow<span class="op">=</span><span class="fl">3</span>, ncol<span class="op">=</span><span class="fl">4</span><span class="op">)</span></span>
 <span><span class="va">num_mat_col</span> </span>
 <span><span class="co">#&gt;      [,1] [,2] [,3] [,4]</span></span>
-<span><span class="co">#&gt; [1,]    6    8    7    5</span></span>
-<span><span class="co">#&gt; [2,]    8    5    9    5</span></span>
-<span><span class="co">#&gt; [3,]    0    1    4    0</span></span></code></pre></div>
+<span><span class="co">#&gt; [1,]    1    4    5    9</span></span>
+<span><span class="co">#&gt; [2,]    8    2    2    4</span></span>
+<span><span class="co">#&gt; [3,]    2    9    1    8</span></span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
 <li>To create a matrix ordered by rows:</li>
 </ol>
@@ -245,9 +245,9 @@ Solutions
 <code class="sourceCode R"><span><span class="va">num_mat_row</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="va">num_vect1</span>, nrow<span class="op">=</span><span class="fl">3</span>, ncol<span class="op">=</span><span class="fl">4</span>, byrow<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">num_mat_row</span> </span>
 <span><span class="co">#&gt;      [,1] [,2] [,3] [,4]</span></span>
-<span><span class="co">#&gt; [1,]    6    8    0    8</span></span>
-<span><span class="co">#&gt; [2,]    5    1    7    9</span></span>
-<span><span class="co">#&gt; [3,]    4    5    5    0</span></span></code></pre></div>
+<span><span class="co">#&gt; [1,]    1    8    2    4</span></span>
+<span><span class="co">#&gt; [2,]    2    9    5    2</span></span>
+<span><span class="co">#&gt; [3,]    1    9    4    8</span></span></code></pre></div>
 <ol start="3" style="list-style-type: decimal">
 <li>To create a character matrix we first define some character vectors then combine them</li>
 </ol>
@@ -269,7 +269,7 @@ Solutions
 <code class="sourceCode R"><span><span class="va">row_matrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">a</span>,<span class="va">b</span>,<span class="va">c</span><span class="op">)</span> </span>
 <span><span class="va">row_matrix</span></span>
 <span><span class="co">#&gt;   [,1] [,2] [,3] [,4] [,5]</span></span>
-<span><span class="co">#&gt; a    0    0    7    9    8</span></span>
+<span><span class="co">#&gt; a    3    2    0    1    9</span></span>
 <span><span class="co">#&gt; b    1    2    3    4    5</span></span>
 <span><span class="co">#&gt; c    1    2    3    4    5</span></span></code></pre></div>
 <ol start="6" style="list-style-type: decimal">
@@ -279,11 +279,11 @@ Solutions
 <code class="sourceCode R"><span><span class="va">col_matrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">a</span>,<span class="va">b</span>,<span class="va">c</span><span class="op">)</span> </span>
 <span><span class="va">col_matrix</span></span>
 <span><span class="co">#&gt;      a b c</span></span>
-<span><span class="co">#&gt; [1,] 0 1 1</span></span>
-<span><span class="co">#&gt; [2,] 0 2 2</span></span>
-<span><span class="co">#&gt; [3,] 7 3 3</span></span>
-<span><span class="co">#&gt; [4,] 9 4 4</span></span>
-<span><span class="co">#&gt; [5,] 8 5 5</span></span></code></pre></div>
+<span><span class="co">#&gt; [1,] 3 1 1</span></span>
+<span><span class="co">#&gt; [2,] 2 2 2</span></span>
+<span><span class="co">#&gt; [3,] 0 3 3</span></span>
+<span><span class="co">#&gt; [4,] 1 4 4</span></span>
+<span><span class="co">#&gt; [5,] 9 5 5</span></span></code></pre></div>
 <p>&lt;&gt;</p>
 
 </details>
@@ -322,7 +322,7 @@ Solutions
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>First Steps in R</strong>" was written by MASH. It was last built on 2026-11-30.</p>
+    <p>"<strong>First Steps in R</strong>" was written by MASH. It was last built on 2026-12-01.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">
